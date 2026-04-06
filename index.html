@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keunggulan Kesultanan Melayu Melaka</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --parchment: #f4e4bc;
+            --ink: #2d1e12;
+            --accent: #8b4513;
+        }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #1a1a1a;
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+        .cinzel { font-family: 'Cinzel', serif; }
+        
+        .parchment-bg {
+            background: linear-gradient(rgba(244, 228, 188, 0.9), rgba(244, 228, 188, 0.9)),
+                        url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+            box-shadow: inset 0 0 100px rgba(0,0,0,0.2), 0 10px 30px rgba(0,0,0,0.5);
+            border: 2px solid #d4c49a;
+            border-radius: 4px;
+        }
+
+        .node-point {
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: pulse 2s infinite;
+        }
+        .node-point:hover {
+            transform: scale(1.2);
+            filter: brightness(1.2);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(139, 69, 19, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(139, 69, 19, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(139, 69, 19, 0); }
+        }
+
+        .custom-scroll::-webkit-scrollbar { width: 8px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #e2d2a2; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+        .tab-active {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen flex flex-col items-center justify-center">
+
+    <!-- Header Section -->
+    <div class="max-w-6xl w-full mb-6 text-center text-white">
+        <h1 class="cinzel text-3xl md:text-5xl font-bold mb-2 tracking-widest text-yellow-500">KESULTANAN MELAYU MELAKA</h1>
+        <p class="text-gray-400 italic">"Keunggulan Sistem Pentadbiran dan Undang-undang"</p>
+    </div>
+
+    <!-- Main Navigation Tabs -->
+    <div class="flex flex-wrap justify-center gap-4 mb-8">
+        <button onclick="showSection('pentadbiran')" id="btn-pentadbiran" class="tab-btn px-6 py-2 rounded-full border border-yellow-600 text-yellow-500 font-bold transition-all hover:bg-yellow-900 tab-active">Pentadbiran</button>
+        <button onclick="showSection('undang-undang')" id="btn-undang-undang" class="tab-btn px-6 py-2 rounded-full border border-yellow-600 text-yellow-500 font-bold transition-all hover:bg-yellow-900">Undang-Undang</button>
+        <button onclick="showSection('waadat')" id="btn-waadat" class="tab-btn px-6 py-2 rounded-full border border-yellow-600 text-yellow-500 font-bold transition-all hover:bg-yellow-900">Rakyat & Raja</button>
+    </div>
+
+    <!-- Interactive Canvas Area -->
+    <div class="relative w-full max-w-6xl aspect-video parchment-bg overflow-hidden flex flex-col p-8" id="interactive-area">
+        
+        <!-- SECTION: PENTADBIRAN -->
+        <div id="section-pentadbiran" class="section-content w-full h-full relative">
+            <h2 class="cinzel text-2xl font-bold text-center mb-8 border-b-2 border-accent inline-block self-center mx-auto w-full">Sistem Pembesar Empat Lipatan</h2>
+            
+            <div class="flex flex-col items-center justify-between h-5/6">
+                <!-- Sultan -->
+                <div onclick="openModal('Sultan', 'Ketua pemerintah yang mempunyai kuasa mutlak dalam pemerintahan, peperangan, hubungan diplomatik dan agama. Sultan juga melantik pembesar bagi melancarkan urusan kerajaan.')" 
+                     class="node-point bg-yellow-400 border-4 border-yellow-600 px-12 py-3 rounded-lg font-bold shadow-xl">
+                    SULTAN
+                </div>
+
+                <div class="w-1 h-8 bg-accent"></div>
+
+                <!-- Bendahara -->
+                <div onclick="openModal('Bendahara', 'Ketua pentadbir dan ketua turus angkatan tentera. Beliau berperanan sebagai penasihat Sultan dan pemangku Sultan sekiranya baginda tiada atau gering.')" 
+                     class="node-point bg-orange-300 border-4 border-orange-500 px-10 py-3 rounded-lg font-bold shadow-xl">
+                    BENDAHARA
+                </div>
+
+                <div class="flex w-full justify-around items-start mt-4 border-t-4 border-accent pt-8">
+                    <!-- Penghulu Bendahari -->
+                    <div onclick="openModal('Penghulu Bendahari', 'Ketua pemegang khazanah negara dan menguruskan perbendaharaan secara teratur. Beliau bertanggungjawab mengawal hasil pendapatan kerajaan daripada perdagangan dan cukai.')" 
+                         class="node-point bg-blue-200 border-4 border-blue-400 px-4 py-3 rounded-lg font-bold text-sm text-center shadow-md w-40">
+                        PENGHULU BENDAHARI
+                    </div>
+                    
+                    <!-- Temenggung -->
+                    <div onclick="openModal('Temenggung', 'Bertanggungjawab menjaga keselamatan dan keamanan di darat (Kota Melaka). Beliau bertindak sebagai ketua hakim di darat.')" 
+                         class="node-point bg-blue-200 border-4 border-blue-400 px-4 py-3 rounded-lg font-bold text-sm text-center shadow-md w-40">
+                        TEMENGGUNG
+                    </div>
+                    
+                    <!-- Laksamana -->
+                    <div onclick="openModal('Laksamana', 'Panglima angkatan laut Melaka yang menjaga keamanan di laut. Beliau memastikan keselamatan pedagang dan kedaulatan perairan Melaka.')" 
+                         class="node-point bg-blue-200 border-4 border-blue-400 px-4 py-3 rounded-lg font-bold text-sm text-center shadow-md w-40">
+                        LAKSAMANA
+                    </div>
+                </div>
+            </div>
+            <p class="absolute bottom-2 right-2 text-xs opacity-50 italic">Klik pada kotak untuk penjelasan lanjut</p>
+        </div>
+
+        <!-- SECTION: UNDANG-UNDANG -->
+        <div id="section-undang-undang" class="section-content w-full h-full hidden flex flex-col gap-6">
+            <h2 class="cinzel text-2xl font-bold text-center mb-4 border-b-2 border-accent">Keunggulan Undang-Undang</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 h-full">
+                <!-- Hukum Kanun Melaka -->
+                <div class="bg-white/40 p-6 rounded-xl border-2 border-accent/30 hover:bg-white/60 transition-all cursor-pointer group" onclick="openModal('Hukum Kanun Melaka', 'Mengandungi 44 fasal yang merangkumi: <br><br><b>1. Jenayah:</b> Hukuman bunuh untuk pembunuhan tanpa pengetahuan raja.<br><b>2. Peranan Sultan & Pembesar:</b> Sultan melantik pembesar.<br><b>3. Kekeluargaan:</b> Mewujudkan keharmonian keluarga (perlukan 4 saksi nikah).<br><b>4. Ekonomi:</b> Larangan amalan riba dalam perdagangan.')">
+                    <h3 class="font-bold text-xl mb-3 flex items-center gap-2">
+                        <span class="bg-accent text-white rounded-full w-8 h-8 flex items-center justify-center">1</span>
+                        Hukum Kanun Melaka
+                    </h3>
+                    <p class="text-sm leading-relaxed italic">"Berasaskan syariah dan hukum adat bagi menjamin kesejahteraan rakyat di darat..."</p>
+                    <div class="mt-4 text-accent font-bold group-hover:translate-x-2 transition-transform">Baca Fasal Penting →</div>
+                </div>
+
+                <!-- Undang-Undang Laut Melaka -->
+                <div class="bg-white/40 p-6 rounded-xl border-2 border-accent/30 hover:bg-white/60 transition-all cursor-pointer group" onclick="openModal('Undang-Undang Laut Melaka', 'Diusahakan oleh nakhoda (Nakhoda Jenal, Diri, Sahak). Merangkumi:<br><br><b>1. Peranan Nakhoda:</b> Diibaratkan sebagai raja dalam pelayaran.<br><b>2. Pelayaran:</b> Peranan Malim yang mahir tentang ombak dan bintang.<br><b>3. Jenayah:</b> Hukuman mati jika membunuh di atas kapal.<br><b>4. Percukaian:</b> Cukai perjalanan dan hasil perniagaan yang sistematik.')">
+                    <h3 class="font-bold text-xl mb-3 flex items-center gap-2">
+                        <span class="bg-accent text-white rounded-full w-8 h-8 flex items-center justify-center">2</span>
+                        Undang-Undang Laut Melaka
+                    </h3>
+                    <p class="text-sm leading-relaxed italic">"Mengawal urusan perdagangan dan keselamatan pelayaran di laut..."</p>
+                    <div class="mt-4 text-accent font-bold group-hover:translate-x-2 transition-transform">Lihat Peranan Nakhoda →</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: WAADAT -->
+        <div id="section-waadat" class="section-content w-full h-full hidden flex flex-col items-center">
+            <h2 class="cinzel text-2xl font-bold text-center mb-6 border-b-2 border-accent">Hubungan Pemerintah & Rakyat</h2>
+            
+            <div class="flex flex-col md:flex-row gap-8 w-full items-stretch">
+                <!-- Sultan/Pembesar Side -->
+                <div class="flex-1 bg-yellow-600/10 p-6 border-l-4 border-yellow-600 rounded-r-xl">
+                    <h4 class="font-bold text-yellow-800 underline mb-4">Peranan Sultan & Pembesar</h4>
+                    <ul class="text-sm space-y-3 list-disc pl-4">
+                        <li>Menaungi dan menjaga keselamatan rakyat.</li>
+                        <li>Mewujudkan perpaduan rakyat.</li>
+                        <li>Menjamin kestabilan dan kemakmuran kerajaan.</li>
+                        <li>Memperkenalkan undang-undang yang adil.</li>
+                    </ul>
+                </div>
+
+                <!-- Waadat (The Middle) -->
+                <div class="flex flex-col items-center justify-center gap-4">
+                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center text-white font-bold animate-bounce shadow-lg cursor-pointer" onclick="openModal('Konsep Waadat', 'Perjanjian antara Sang Sapurba (Raja) dengan Demang Lebar Daun (Rakyat).<br><br><b>Rakyat:</b> Berjanji setia dan tidak menderhaka.<br><b>Raja:</b> Berjanji memerintah dengan adil dan tidak menzalimi rakyat.<br><br>Hubungan timbal balik ini menjadi teras kegemilangan Melaka.')">WAADAT</div>
+                    <div class="text-xs font-bold text-accent uppercase tracking-tighter">Kesetiaan</div>
+                </div>
+
+                <!-- Rakyat Side -->
+                <div class="flex-1 bg-green-600/10 p-6 border-r-4 border-green-600 rounded-l-xl text-right">
+                    <h4 class="font-bold text-green-800 underline mb-4">Peranan Rakyat</h4>
+                    <ul class="text-sm space-y-3 list-none pr-4">
+                        <li>Menunjukkan taat setia kepada pemerintah. •</li>
+                        <li>Mematuhi segala arahan dan undang-undang. •</li>
+                        <li>Menjadi tenaga tentera (Sistem Kerah). •</li>
+                        <li>Menyumbang tenaga kerja membina istana/saliran. •</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-auto bg-black/5 p-4 rounded text-center w-full italic text-sm">
+                "Rakyat itu akar, Raja itu pohon; jikalau tiada akar, nescaya pohon tiada dapat berdiri."
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal for Detailed Explanation -->
+    <div id="modal" class="hidden fixed inset-0 modal-overlay flex items-center justify-center z-50 p-4">
+        <div class="parchment-bg max-w-lg w-full p-8 relative border-4 border-accent shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-2 right-4 text-3xl font-bold hover:text-red-700">&times;</button>
+            <h2 id="modal-title" class="cinzel text-2xl font-bold text-accent border-b-2 border-accent mb-4">Tajuk</h2>
+            <div id="modal-body" class="text-lg leading-relaxed custom-scroll max-h-[60vh] overflow-y-auto pr-2">
+                Penerangan lanjut di sini...
+            </div>
+            <div class="mt-6 text-center">
+                <button onclick="closeModal()" class="bg-accent text-white px-8 py-2 rounded font-bold hover:bg-opacity-90 transition-all">Faham</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Info -->
+    <p class="mt-6 text-gray-500 text-sm italic">Sumber: Buku Teks Sejarah Tingkatan 4 KSSM (Bab 1)</p>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section-content').forEach(s => s.classList.add('hidden'));
+            // Show selected section
+            document.getElementById('section-' + sectionId).classList.remove('hidden');
+            
+            // Update tabs
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
+            document.getElementById('btn-' + sectionId).classList.add('tab-active');
+        }
+
+        function openModal(title, content) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-body').innerHTML = content;
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        // Close modal on escape key
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
